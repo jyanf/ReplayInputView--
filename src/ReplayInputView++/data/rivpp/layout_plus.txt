@@ -495,14 +495,14 @@
 			<value id="112" class="gpFloat[2]" type="float"><offset hex="0x380"/></value>
 			<value id="113" class="gpFloat[3]" type="float"><offset hex="0x384"/></value>
 			<value id="114" class="gpFloat[4]" type="float"><offset hex="0x388"/></value>
-			<!--value id="112" class="gpFloat[5]" type="float"><offset hex="0x38C"/></value-->
-			<value id="113" class="!!customData[0]" type="float">
+			<!--value id="115" class="gpFloat[5]" type="float"><offset hex="0x38C"/></value-->
+			<value id="116" class="!!customData[0]" type="float">
 				<offset hex="0x35C"/><offset hex="0x0"/>
 			</value>
-			<value id="114" class="!!customData[1]" type="float">
+			<value id="117" class="!!customData[1]" type="float">
 				<offset hex="0x35C"/><offset hex="0x4"/>
 			</value>
-			<value id="115" class="init-sequence" type="float">
+			<value id="118" class="init-sequence" type="float">
 				<offset hex="0x35C"/><offset hex="0x8"/>
 			</value>
 		</values>
@@ -529,11 +529,11 @@
 				<field/>
 				<field yoffset="3" description="customData[n]的前两个float，一般代表角度和弹速"> <pad width="140" height="16"/>
 					<textbox font_id="10" xoffset="-5" yoffset="-4">*</textbox>
-					<number number_id="316" value_id="113" xoffset="69" yoffset="-5"/>
+					<number number_id="316" value_id="116" xoffset="69" yoffset="-5"/>
 				</field>
-				<number number_id="316" value_id="114" xoffset="69" yoffset="-2"/>
+				<number number_id="316" value_id="117" xoffset="69" yoffset="-2"/>
 				<field description="customData[2]，按规范用于物体创建时指定SEQ" yoffset="3"> <pad width="62" height="16"/>
-					<number number_id="313" value_id="115" xoffset="54" yoffset="-5"/>
+					<number number_id="313" value_id="118" xoffset="54" yoffset="-5"/>
 				</field>
 			</grid>
 		</field>
