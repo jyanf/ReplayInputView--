@@ -105,8 +105,8 @@ public:
 		Back = -1,//TODO: hook before game UI render
 		Sprite = 0,
 		Armor,
-		Collision,
 		Hurtbox,
+		Collision,
 		Hitbox,
 		Bullets,
 		Untech,
