@@ -462,6 +462,20 @@ bool drawHurtBoxes(const Player& player, bool meleeInvul, bool projnvul) {
 	return player.boxData.hurtBoxCount;
 }
 
+template<bool IS_BULLET = false> float get_fade_alpha(const GameObjectBase& obj) {
+	if (!iniProxy["BoxDisplay"_l]["Hitbox.FadeByHitstop"_l] || obj.collisionType == GameObjectBase::COLLISION_TYPE_HIT_ENTITY) return 0.0f;
+	const GameObjectBase* refer = obj.gameData.owner;
+	int ref = refer ? refer->hitStop : 0;
+	if constexpr (IS_BULLET) {
+		if (obj.parentA && obj.parentA == refer) {//subbox, use ref
+			;
+		} else return 0.0f;//common bullet never
+	} else {//player self
+		;
+	}
+	return min(1.0f, log2f(1 + ref / 10.0f));
+}
+
 bool drawHitBoxes(const GameObjectBase& object) {
 	if (object.boxData.hitBoxCount > 5)
 		return false;
@@ -474,10 +488,7 @@ bool drawHitBoxes(const GameObjectBase& object) {
 	
 	Color fill = outline;
 	if (!check_hitbox_active(object)) {
-		if (object.collisionType!=0 && iniProxy["BoxDisplay"_l]["Hitbox.FadeByHitstop"_l])
-			fill *= min(1.0, log2f(1 + object.gameData.opponent->hitStop / 10.0f));
-		else
-			fill = Color::Transparent;
+		fill.a *= get_fade_alpha(object);
 	}
 	
 	fill *= BOXES_ALPHA;
@@ -546,10 +557,7 @@ bool drawBulletBoxes(const GameObject& object, bool hurtbreak)
 		outline = spec.Melee ? colorProfile["Hitbox.Melee"_l] : colorProfile["Hitbox.Bullet"_l];
 	fill = outline;
 	if (!hitbox_active) {
-		if (object.collisionType!=0 && spec.Melee && iniProxy["BoxDisplay"_l]["Hitbox.FadeByHitstop"_l])
-			fill *= min(1.0, log2f(1 + object.gameData.opponent->hitStop / 10.0f));
-		else
-			fill = Color::Transparent;
+		fill.a *= get_fade_alpha<true>(object);
 	}
 	if (!hurtbreak && object.boxData.hitBoxCount <= 5) {
 		fill *= BOXES_ALPHA;
