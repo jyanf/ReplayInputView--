@@ -413,7 +413,7 @@ int __fastcall CBattleManager_OnProcess(BattleManager* This) {
 			}
 			old_display_boxes = true;
 		}
-		else if (SokuLib::mainMode != Mode::BATTLE_MODE_VSWATCH
+		if (SokuLib::mainMode != Mode::BATTLE_MODE_VSWATCH
 		&& (check_key(toggle_keys.display_info) || !riv.in_battle && riv.show_debug && !riv.vice.viceDisplay)
 		|| (old_display_info = false)
 		) {
@@ -427,7 +427,7 @@ int __fastcall CBattleManager_OnProcess(BattleManager* This) {
 			}
 			old_display_info = true;
 		}
-		else if (check_key(toggle_keys.display_inputs) || (old_display_inputs = false)) {
+		if (check_key(toggle_keys.display_inputs) || (old_display_inputs = false)) {
 			if (!old_display_inputs) {
 				int i=-1;
 				for (auto p : riv.panels)
@@ -439,7 +439,7 @@ int __fastcall CBattleManager_OnProcess(BattleManager* This) {
 			}
 			old_display_inputs = true;
 		}
-		else if (SokuLib::mainMode != Mode::BATTLE_MODE_VSWATCH 
+		if (SokuLib::mainMode != Mode::BATTLE_MODE_VSWATCH 
 			&& !riv.paused
 			&& check_key(toggle_keys.decelerate) || (old_decelerate = false)
 		) {
@@ -508,8 +508,11 @@ int __fastcall CBattleManager_OnProcess(BattleManager* This) {
 		else if (check_key(toggle_keys.framestep) || (old_framestop = false)) {
 			if (old_framestop) {}
 			else if (riv.paused) {
-				//process_frame(This, riv);
-				//int ret = (This->*ogBattleMgrOnProcess[ind])();
+				for (byte key = 0x3B; key <= 0x41; ++key) {//F1~F7 hasty buffer
+					if (check_key(key)) {
+						reinterpret_cast<void(__stdcall*)(byte, byte)>(0x43de50)(key, 1);//set one shot active manually
+					}
+				}
 				ret = riv.update(This, ind);
 			}
 			old_framestop = true;//fix
