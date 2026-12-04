@@ -2,6 +2,7 @@
 #include "clipper.hpp"
 #include "DrawCircle.hpp"
 #include "InfoManager.hpp"
+#include "Key.hpp"
 #include <functional>
 
 ManagerInit ogBattleMgrConstruct[TARGET_MODES_COUNT]{};
@@ -547,6 +548,12 @@ int __fastcall CBattleManager_OnProcess(BattleManager* This) {
 			riv.forwardIndex = 0;
 		}
 		else {
+			//allow esc
+			if (SokuLib::checkKeyOneshot(1, false, false, false)) {
+				ret = (This->*ogBattleMgrOnProcess[ind])();//open menu only
+			} else if (reinterpret_cast<bool(*)()>(0x43e740)()) {//exit selected
+				ret = riv.update(This, ind);
+			}
 			//0x478ED2 add 10f countdown
 			//0x479398 update offset
 			auto info = SokuLib::v2::InfoManager::instance;
